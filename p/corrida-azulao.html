@@ -50,11 +50,11 @@ html:not(.js) #carga,.pronto #carga{display:none}
 <div id="cur" aria-hidden="true"></div>
 <header id="topo">
  <a class="esc" href="/goianesia" aria-label="Voltar ao site do Goianésia Esporte Clube"><img data-i="escudo_branco" alt=""><img data-i="escudo_azul" alt=""></a>
- <a class="bt ima" data-zap>Inscreva-se</a>
+ <a class="bt ima" data-compra>Inscreva-se</a>
  <button class="bt ima" id="som" aria-pressed="false" aria-label="Ligar o som do estádio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path id="ond" d="M17 10l4 4m0-4l-4 4"/></svg></button>
  <button class="bt ima" id="mn" aria-expanded="false" aria-controls="menu" aria-label="Abrir o menu"><i></i><i></i></button>
 </header>
-<div id="menu" inert><nav aria-label="Principal"><a href="#historia">A prova</a><a href="#acesso">Os lotes</a><a href="#jogos">A programação</a><a href="#socio">Inscreva-se</a><a href="/goianesia">Site do Azulão</a></nav></div>
+<div id="menu" inert><nav aria-label="Principal"><a href="#historia">A prova</a><a href="#acesso">Os lotes</a><a href="#jogos">A programação</a><a href="https://sporttimer.com.br/site/eventosel.php?ev=2899" target="_blank" rel="noopener">Inscreva-se</a><a href="/goianesia">Site do Azulão</a></nav></div>
 <a id="prox" class="some" href="#socio"><span id="pxd">Vendas a partir de</span><b id="pxj">24/12 às 19h</b><span id="pxq">1º lote promocional por 72 horas</span></a>
 
 <main>
@@ -181,7 +181,7 @@ const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,lim=(v,a=0,b=1
 const anima=!calmo&&window.gsap&&window.ScrollTrigger;if(anima){R.classList.add('mov');gsap.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true})}
 
 /* ---------- conteúdo ---------- */
-const FONE='5562999981054',COMPRA='',ZAP={'':'Olá! Quero me inscrever na Corrida do Azulão.',duvida:'Olá! Tenho uma dúvida sobre a Corrida do Azulão.'};
+const FONE='5562999981054',COMPRA='https://sporttimer.com.br/site/eventosel.php?ev=2899',ZAP={'':'Olá! Quero me inscrever na Corrida do Azulão.',duvida:'Olá! Tenho uma dúvida sobre a Corrida do Azulão.'};
 $$('[data-zap]').forEach(a=>{a.href=`https://wa.me/${FONE}?text=${encodeURIComponent(ZAP[a.dataset.zap])}`;a.target='_blank';a.rel='noopener'});$$('[data-compra]').forEach(a=>{a.href=COMPRA||`https://wa.me/${FONE}?text=${encodeURIComponent(ZAP[''])}`;a.target='_blank';a.rel='noopener'});
 const VEN=new Date('2026-12-24T19:00:00-03:00'),CORR=new Date('2027-01-31T07:00:00-03:00'),agora=new Date();{const alvo=agora<VEN?VEN:CORR,f=Math.max(0,Math.ceil((alvo-agora)/864e5));if(agora<CORR){$('#dias').textContent=f||'Hoje';$('#dt').textContent=agora<VEN?(f==1?'dia para a abertura das vendas':'dias para a abertura das vendas'):(f==1?'dia para a largada':'dias para a largada');if(agora>=VEN){$('#pxd').textContent='Vendas abertas';$('#pxj').textContent='Corrida do Azulão';$('#pxq').textContent=`Faltam ${f} dias para a largada`}}else{$('#falta').remove();$('#prox').remove()}}
 $$('.faixa').forEach((f,i)=>f.innerHTML=Array(6).fill(i?'<span class="v">5 km</span><span>3 km</span><span class="v">Chegada no estádio</span>':'<span>Corrida do Azulão</span><span class="v">31.01.2027</span>').join(''));
